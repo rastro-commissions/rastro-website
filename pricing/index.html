@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — Rastro</title>
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://getrastro.com/pricing/" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<script src="../assets/js/analytics.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #22c55e;
+    --green-glow: rgba(34, 197, 94, 0.15);
+    --green-border: rgba(34, 197, 94, 0.20);
+    --on-green: #000;
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface-2: #161616;
+    --border: #1f1f1f;
+    --border-hover: #383838;
+    --text: #e5e5e5;
+    --heading: #ffffff;
+    --muted: #737373;
+    --faint: #4a4a4a;
+    --grid-line: rgba(255, 255, 255, 0.02);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 24px;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .wrap { position: relative; z-index: 1; width: 100%; max-width: 960px; text-align: center; }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 40px;
+  }
+  .logo svg { height: 22px; width: auto; display: block; }
+  .logo-dot { color: var(--green); }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    color: var(--heading);
+    margin-bottom: 12px;
+  }
+  h1 em { font-style: normal; color: var(--green); }
+  .sub {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 52px;
+  }
+
+  .pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .pill {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 56px 28px;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .pill:hover { border-color: var(--border-hover); background: var(--surface-2); }
+  .pill.featured {
+    border-color: var(--green-border);
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.05), 0 24px 70px -10px var(--green-glow);
+  }
+  .pill.featured:hover { border-color: var(--green); }
+
+  .badge {
+    position: absolute;
+    top: -12px;
+    background: var(--green);
+    color: var(--on-green);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--faint);
+    margin-bottom: 16px;
+  }
+  .featured .dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .featured .name { color: var(--green); }
+  .price {
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -2px;
+    color: var(--heading);
+    line-height: 1;
+  }
+  .price small {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0;
+    margin-left: 2px;
+  }
+  .rule { width: 36px; height: 1px; background: var(--border-hover); margin: 26px 0; }
+  ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  li { font-size: 13px; font-weight: 300; color: var(--text); }
+  li::before { content: "✓"; color: var(--green); font-weight: 600; margin-right: 8px; }
+
+  .foot {
+    margin-top: 44px;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+  }
+  .foot strong { color: var(--heading); font-weight: 500; }
+
+  @media (max-width: 760px) {
+    .pills { grid-template-columns: 1fr; gap: 28px; }
+    .pill { min-height: 0; border-radius: 16px; padding: 48px 28px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 442 251" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M424.186 111C424.186 162.624 382.336 204.474 330.712 204.474C279.088 204.474 237.239 162.624 237.239 111C237.239 59.376 279.088 17.5264 330.712 17.5264C382.336 17.5264 424.186 59.376 424.186 111Z" fill="#22C55F"/>
+        <path d="M90.0597 240L221.912 160.487" stroke="#22C55F" stroke-width="15" stroke-linecap="round"/>
+        <line x1="179.23" y1="240.289" x2="232.262" y2="208.424" stroke="#22C55F" stroke-width="15" stroke-linecap="round"/>
+        <line x1="7.50115" y1="238.077" x2="213.893" y2="114.065" stroke="#22C55F" stroke-width="15" stroke-linecap="round"/>
+      </svg>
+      <span>rastro<span class="logo-dot">.</span></span>
+    </div>
+
+    <div class="section-label">Pricing</div>
+    <h1>One flat price. <em>No per-rep fees.</em></h1>
+    <p class="sub">Hire for the season without your bill going up.</p>
+
+    <div class="pills">
+      <div class="pill featured">
+        <span class="badge">Limited spots</span>
+        <div class="dot"></div>
+        <div class="name">Founding</div>
+        <div class="price">$299<small>/mo</small></div>
+        <div class="rule"></div>
+        <ul>
+          <li>Locked for 12 months</li>
+          <li>Built around your pay plans</li>
+        </ul>
+      </div>
+
+      <div class="pill">
+        <div class="dot"></div>
+        <div class="name">Standard</div>
+        <div class="price">$449<small>/mo</small></div>
+        <div class="rule"></div>
+        <ul>
+          <li>Up to 50 active reps</li>
+          <li>Overrides &amp; clawbacks</li>
+          <li>Rep-level reporting</li>
+        </ul>
+      </div>
+
+      <div class="pill">
+        <div class="dot"></div>
+        <div class="name">Growth</div>
+        <div class="price">$599<small>+/mo</small></div>
+        <div class="rule"></div>
+        <ul>
+          <li>50+ active reps</li>
+          <li>Multiple locations</li>
+          <li>Priority support</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="foot">Every plan includes <strong>native FieldRoutes sync</strong>.</p>
+  </div>
+</body>
+</html>
