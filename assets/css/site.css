@@ -186,7 +186,8 @@
             margin: 0 auto;
             padding: 0 32px;
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            /* The copy column gets the larger share so "Ditch the spreadsheet." fits on one line */
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
             gap: 40px;
             align-items: center;
             position: relative;
@@ -526,7 +527,7 @@
         /* .hero-copy prefix: the Tailwind CDN injects its reset after this
            file, and its bare `h1` rule would otherwise win. */
         .hero-copy h1 {
-            font-size: clamp(32px, 5vw, 48px);
+            font-size: clamp(30px, 4.1vw, 48px);
             font-weight: 600;
             line-height: 1.15;
             letter-spacing: -1.5px;
@@ -538,6 +539,18 @@
             font-style: normal;
             color: var(--green);
         }
+
+        /* Single column: two lines, sized so "Ditch the spreadsheet." always fits on one */
+        @media (max-width: 960px) {
+            .hero-copy h1 { font-size: clamp(24px, calc((100vw - 48px) / 11.3), 48px); }
+        }
+
+        /* Phone: three big lines — Ditch the / spreadsheet. / Get Rastro. */
+        @media (max-width: 560px) {
+            .hero-copy h1 { font-size: clamp(34px, 10.5vw, 44px); }
+        }
+
+        .hero-sub em { font-style: italic; }
 
         .hero-sub {
             font-size: 16px;
@@ -1279,6 +1292,116 @@
         .hero-sub { animation-delay: 0.15s; }
         .hero-cta { animation-delay: 0.2s; }
 
+        /* ---- First-visit intro (assets/js/intro.js) ----
+           The inline script in <head> adds `intro` + `intro-pre` to <html> when the
+           intro should play. `intro-pre` covers the page and hides the hero until the
+           intro hands off; `intro` stays so the fadeUp load-in above doesn't replay. */
+        #intro { display: none; }
+        html.intro .hero > * { animation: none; opacity: 1; }
+        html.intro .hero-visual { animation: none; }
+        html.intro-pre, html.intro-pre body { overflow: hidden; }
+        html.intro-pre body > nav,
+        html.intro-pre .hero-eyebrow,
+        html.intro-pre .hero-sub,
+        html.intro-pre .hero-cta,
+        html.intro-pre .hero-visual { opacity: 0; }
+        html.intro-pre .hero-copy h1 { visibility: hidden; }
+
+        html.intro-pre #intro {
+            display: block;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            overflow: hidden;
+        }
+        /* Same background as the page (body + its grid), so fading it out is seamless */
+        .intro-cover {
+            position: absolute;
+            inset: 0;
+            background-color: var(--bg);
+            background-image:
+                    linear-gradient(var(--grid-line) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .intro-shaker { position: absolute; inset: 0; will-change: transform; }
+        .intro-fx { position: absolute; left: 0; top: 0; }
+        .intro-layer { position: absolute; inset: 0; }
+
+        /* The headline, large; font, weight and spacing are copied from the real h1 */
+        .intro-big {
+            position: absolute;
+            width: max-content;
+            white-space: nowrap;
+            transform-origin: 0 0;
+            color: var(--heading);
+            will-change: transform;
+        }
+        .intro-ln { display: block; }
+        .intro-w, .intro-wi { display: inline-block; }
+        .intro-w.is-green { color: var(--green); }
+        /* Word masks: clip-path keeps the baseline where overflow:hidden would move it */
+        .intro-w.mask-bot { clip-path: inset(-0.06em -0.12em 0 -0.12em); }
+        .intro-w.mask-top { clip-path: inset(0 -0.12em -0.06em -0.12em); }
+
+        /* The spreadsheet */
+        .intro-sheet {
+            position: absolute;
+            inset: 0;
+            font: 400 12px/40px 'IBM Plex Mono', monospace;
+            color: var(--muted);
+        }
+        .intro-rules {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            background-image:
+                    linear-gradient(var(--border) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+        }
+        .intro-cell {
+            position: absolute;
+            height: 40px;
+            padding: 0 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            opacity: 0;
+        }
+        .intro-cell.is-name { color: var(--text); }
+        .intro-cell.is-num { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+        .intro-cell.is-hdr { text-align: center; color: var(--faint); font-size: 10px; }
+        .intro-cell.is-neg { color: var(--red); }
+        .intro-cell.is-err { color: var(--red); background: var(--red-glow); text-align: left; }
+        .intro-file {
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            translate: -50% 0;
+            opacity: 0;
+            font: 500 11px/26px 'IBM Plex Mono', monospace;
+            letter-spacing: 0.02em;
+            padding: 0 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+            background: var(--surface-2);
+            border: 1px solid var(--border-hover);
+            color: var(--text);
+        }
+        /* The selection box; it collapses into the green line the headline opens from */
+        .intro-sel {
+            position: absolute;
+            border: 1.5px solid var(--green);
+            background: var(--green-glow);
+            opacity: 0;
+            transform-origin: 100% 50%;
+        }
+        .intro-sel.is-beam {
+            background: var(--green);
+            border-color: transparent;
+            box-shadow: 0 0 24px var(--green);
+        }
+
         /* "Commission tracking is complicated" marquee */
         .complicated {
             padding: 72px 0;
@@ -1401,7 +1524,6 @@
         @media (max-width: 560px) {
             .feature-grid { grid-template-columns: 1fr; }
             .form-row { grid-template-columns: 1fr; }
-            .hero-copy h1 { font-size: 30px; }
             .marquee-card { font-size: 13px; padding: 11px 16px 11px 11px; }
             .marquee-card .ic { width: 30px; height: 30px; }
             .marquee-card .ic svg { width: 15px; height: 15px; }

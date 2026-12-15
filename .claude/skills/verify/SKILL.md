@@ -42,6 +42,20 @@ classic-script global scope, callable by name):
 
 Then screenshot the copy. This exercises the real code paths.
 
+## The first-visit intro (index.html)
+
+Headless Chrome starts with a fresh profile, so `index.html` counts as a
+first visit and plays the intro (`assets/js/intro.js`), which covers the
+page. Pick one per screenshot:
+
+- `index.html?intro=0` — skip the intro; use this to check the page itself.
+- `index.html?intro=1&at=1900` — hold the intro on the frame at 1900ms
+  (0–1500 spreadsheet fills, 1500 select, 1800 collapse, 2240 headline
+  opens, 3220 hand-off to the page, ~5000 done). Stepped by hand, so it
+  doesn't depend on `--virtual-time-budget`.
+- `index.html?intro=1` — play it live. Needs real time, not virtual time:
+  drive Chrome over `--remote-debugging-port` and wait ~6s before capturing.
+
 ## Gotchas
 
 - `localStorage` is blocked on `file://` (all writes are try/caught, so

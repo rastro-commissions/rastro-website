@@ -8,6 +8,25 @@
         if (t === "light" || t === "dark")
           document.documentElement.setAttribute("data-theme", t);
       } catch (e) {}
+
+      // First-visit intro (assets/js/intro.js). Decided here, before paint, so
+      // the hero never flashes: only on a first visit, never with reduced
+      // motion, never on a #hash link. ?intro=1 replays it, ?intro=0 skips it.
+      (function () {
+        var q = new URLSearchParams(location.search).get("intro");
+        var seen = true; // if storage is blocked we can't remember, so don't play
+        try {
+          seen = localStorage.getItem("rastro-intro");
+        } catch (e) {}
+        var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (q === "0" || (q === null && (seen || calm || location.hash))) return;
+        var root = document.documentElement;
+        root.classList.add("intro", "intro-pre");
+        // If intro.js never starts (blocked, failed to load), show the page anyway.
+        setTimeout(function () {
+          if (!window.__rastroIntro) root.classList.remove("intro", "intro-pre");
+        }, 3000);
+      })();
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,6 +47,9 @@
     />
   </head>
   <body>
+    <!-- First-visit intro: stays hidden unless the head script opts in; assets/js/intro.js plays it -->
+    <div id="intro" aria-hidden="true"><div class="intro-cover"></div></div>
+
     <!-- Nav -->
     <nav>
       <div class="inner">
@@ -82,12 +104,10 @@
       <div class="hero-inner">
         <div class="hero-copy">
           <div class="hero-eyebrow">FieldRoutes Native</div>
-          <h1>Commission tracking<br />built for <em>FieldRoutes.</em></h1>
+          <h1>Ditch the spreadsheet.<br />Get <em>Rastro.</em></h1>
           <p class="hero-sub">
-            Stop building commission spreadsheets. Rastro automatically syncs
-            with FieldRoutes and handles every edge case — cancellations,
-            overrides, backends, and housing thresholds — so your reps always
-            know exactly where they stand.
+            Commission tracking built <em>for</em> FieldRoutes, so you always
+            know exactly what each rep is owed.
           </p>
           <div class="hero-cta">
             <a href="#contact" class="btn-primary">Get in touch</a>
@@ -1063,6 +1083,7 @@
         });
       })();
     </script>
+    <script src="assets/js/intro.js" defer></script>
     <script src="assets/js/hero-stub.js" defer></script>
   </body>
 </html>
